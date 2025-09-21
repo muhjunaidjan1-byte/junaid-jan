@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <title>Junaid کی Quiz</title>
+  <style>
+    body {
+      font-family: 'Tahoma', sans-serif;
+      text-align: center;
+      background: #f7f7f7;
+      direction: rtl;
+      margin: 0;
+      padding: 0;
+    }
+    .quiz-container {
+      background: white;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+      border: 2px solid #333;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-bottom: 20px;
+    }
+    .option {
+      display: block;
+      margin: 10px auto;
+      padding: 12px;
+      background: #e5e5e5;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 80%;
+      transition: 0.3s;
+    }
+    .option:hover {
+      background: #333;
+      color: white;
+    }
+    #result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: green;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    .btn:hover {
+      background: darkgreen;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container" id="quiz-box"></div>
+
+  <script>
+    // سوالات کا ڈیٹا
+    const quizData = [
+      { question: "میرا نام کیا ہے؟", options: ["علی", "جُنید", "رضوان", "بلال"], correct: 1 },
+      { question: "میری عمر کتنی ہے؟", options: ["18", "20", "22", "25"], correct: 1 },
+      { question: "میں کس شہر میں رہتا ہوں؟", options: ["لاہور", "اسلام آباد", "کراچی", "ملتان"], correct: 2 },
+      { question: "میری شادی ہوئی ہے؟", options: ["ہوئی ہے", "نہیں ہوئی", "ہونے والی ہے", "کبھی نہیں ہوگی"], correct: 1 },
+      { question: "میرا پسندیدہ کھانا کیا ہے؟", options: ["Biryani", "Pizza", "Burger", "Pasta"], correct: 0 }
+    ];
+
+    let currentQuestion = 0;
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+
+    // سوال لوڈ کرنے کا فنکشن
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      let optionsHTML = "";
+      q.options.forEach((opt, i) => {
+        optionsHTML += `<button class="option" onclick="checkAnswer(${i})">${opt}</button>`;
+      });
+
+      document.getElementById("quiz-box").innerHTML = `
+        <h2>${q.question}</h2>
+        ${optionsHTML}
+        <div id="result"></div>
+      `;
+    }
+
+    // جواب چیک کرنے کا فنکشن
+    function checkAnswer(selected) {
+      const q = quizData[currentQuestion];
+      const resultDiv = document.getElementById("result");
+
+      if (selected === q.correct) {
+        resultDiv.innerHTML = "✔ صحیح جواب!";
+        correctAnswers++;
+      } else {
+        resultDiv.innerHTML = "✘ غلط جواب!";
+        wrongAnswers++;
+      }
+
+      setTimeout(() => {
+        currentQuestion++;
+        if (currentQuestion < quizData.length) {
+          loadQuestion();
+        } else {
+          showResult();
+        }
+      }, 1000);
+    }
+
+    // نتیجہ شو کرنے کا فنکشن
+    function showResult() {
+      document.getElementById("quiz-box").innerHTML = `
+        <h2>کھیل ختم ہوا 🎉</h2>
+        <p>صحیح جواب: ${correctAnswers}</p>
+        <p>غلط جواب: ${wrongAnswers}</p>
+        <button class="btn" onclick="restartQuiz()">دوبارہ کھیلیں</button>
+      `;
+    }
+
+    // دوبارہ کھیلنے کا فنکشن
+    function restartQuiz() {
+      currentQuestion = 0;
+      correctAnswers = 0;
+      wrongAnswers = 0;
+      loadQuestion();
+    }
+
+    // پہلی بار سوال لوڈ کرنا
+    loadQuestion();
+  </script>
+</body>
+</html>
+
